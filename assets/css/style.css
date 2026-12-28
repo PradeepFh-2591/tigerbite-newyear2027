@@ -760,3 +760,6 @@ h1, h2, h3, h4, .ny-strip span, .menu-panel li a, .footer__nav a, .c-card p, .of
     .balloon { animation: none; transform: translateY(calc((1 - var(--at)) * 80%)); }
     .balloon svg { animation: none; }
 }
+
+/* Falling confetti: added by main.js behind the content of the body sections */
+.confetti-fall { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; pointer-events: none; }

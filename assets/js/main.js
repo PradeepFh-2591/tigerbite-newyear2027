@@ -221,6 +221,62 @@
         popConfetti(window.innerWidth, window.innerHeight, -2.04, .7, p, n);
     }
 
+    /* ---------- Falling confetti: drifts down behind the content of the body sections (paused off-screen) ----------
+       AREA = one piece per this many square px: lower it for more confetti, raise it for less */
+    function Confetti(sec) {
+        var AREA = 35000, COLORS = ["#f5c04a", "#e1001a", "#0076be", "#ffffff", "#7cc0ea"];
+        var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
+        var w = 0, ch = 0, secH = 0, off = 0, bits = [], quiet = [], raf = 0, last = 0, check = 0;
+        canvas.className = "confetti-fall";
+        canvas.setAttribute("aria-hidden", "true");
+        sec.insertBefore(canvas, sec.firstChild);
+        function measure() {
+            var nw = sec.clientWidth, nh = sec.offsetHeight, nch = Math.min(nh, window.innerHeight + 600), top = sec.getBoundingClientRect().top;
+            secH = nh;
+            if (nw !== w || nch !== ch) {
+                w = nw; ch = nch;
+                var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvas.width = w * dpr; canvas.height = ch * dpr; canvas.style.height = ch + "px";
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                var n = Math.round(w * ch / AREA);
+                while (bits.length > n) bits.pop();
+                while (bits.length < n) bits.push({ x: Math.random(), y: Math.random() * (ch + 40), s: 7 + Math.random() * 7, v: .35 + Math.random() * .55, r: Math.random() * 6.28, rv: (Math.random() - .5) * .03, p: Math.random() * 6.28, pv: .015 + Math.random() * .03, c: COLORS[bits.length % COLORS.length] });
+            }
+            // Text that sits straight on the section background: confetti fades out behind it
+            quiet = Array.prototype.map.call(sec.querySelectorAll(".sec-title, .lead-text, .eyebrow, .join__copy p"), function (el) {
+                var b = el.getBoundingClientRect();
+                return { l: b.left - 8, r: b.right + 8, t: b.top - top - 8, b: b.bottom - top + 8 };
+            });
+        }
+        function draw(now) {
+            var ms = Math.min(50, now - (last || now)), t = ms / 16.67;
+            last = now; check -= ms;
+            if (check <= 0) { measure(); check = 500; }
+            // The canvas is only a little taller than the screen and hops along tall sections in steps
+            var o = Math.max(0, Math.min(secH - ch, Math.floor((-sec.getBoundingClientRect().top - 200) / 200) * 200));
+            if (o !== off) { off = o; canvas.style.transform = "translateY(" + off + "px)"; }
+            ctx.clearRect(0, 0, w, ch);
+            var span = ch + 40;
+            bits.forEach(function (b) {
+                b.y += b.v * t; b.r += b.rv * t; b.p += b.pv * t;
+                var x = b.x * w + Math.sin(b.p * .5) * 14, y = (((b.y - off) % span) + span) % span - 20, wy = y + off, a = 1;
+                quiet.forEach(function (q) {
+                    var d = Math.max(q.l - x, x - q.r, q.t - wy, wy - q.b);
+                    if (d < 24) a = Math.min(a, Math.max(0, d / 24));
+                });
+                if (!a) return;
+                ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(b.r); ctx.scale(1, Math.cos(b.p));
+                ctx.fillStyle = b.c; ctx.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66); ctx.restore();
+            });
+            raf = requestAnimationFrame(draw);
+        }
+        new IntersectionObserver(function (en) {
+            cancelAnimationFrame(raf); raf = 0;
+            if (en[en.length - 1].isIntersecting) { last = 0; check = 0; raf = requestAnimationFrame(draw); }
+        }, { rootMargin: "100px 0px" }).observe(sec);
+    }
+    if (!reduce && "IntersectionObserver" in window) document.querySelectorAll("main .sec").forEach(Confetti);
+
     /* ---------- Lightbox ---------- */
     var lb = document.querySelector(".lb");
     if (lb) {
