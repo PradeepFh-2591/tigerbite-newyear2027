@@ -651,7 +651,7 @@ h1, h2, h3, h4, .ny-strip span, .menu-panel li a, .footer__nav a, .c-card p, .of
 .footer__top { flex-direction: column; gap: 40px; padding-bottom: 210px; }
 .footer__nav { justify-content: center; }
 .footer__nav a { font-size: 26px; }
-.footer__nav a:hover, .footer__bottom a { color: var(--gold); }
+.footer__nav a:hover, .footer__nav a.active, .footer__bottom a { color: var(--gold); }
 .site-footer::after { bottom: 60px; }
 .footer__bottom { position: relative; z-index: 2; height: 60px; padding: 0; line-height: 60px; border: 0; background: #0a3a5e; color: #fff; }
 .site-footer { border-top: 0; }

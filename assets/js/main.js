@@ -8,7 +8,7 @@
     /* ---------- Common header / footer come from includes/header.js and includes/footer.js ---------- */
     function markActive() {
         var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-        document.querySelectorAll(".site-nav a, .menu-panel a").forEach(function (a) {
+        document.querySelectorAll(".site-nav a, .menu-panel a, .footer__nav a").forEach(function (a) {
             if ((a.getAttribute("href") || "").toLowerCase() === page) {
                 a.classList.add("active");
                 a.setAttribute("aria-current", "page");
