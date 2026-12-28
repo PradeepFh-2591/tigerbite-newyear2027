@@ -744,3 +744,19 @@ h1, h2, h3, h4, .ny-strip span, .menu-panel li a, .footer__nav a, .c-card p, .of
     .tb-modal__body p { margin-bottom: 12px; }
     .seal--modal { width: 104px; margin-left: -52px; top: -54px; }
 }
+
+/* Balloons: added by main.js to the hero, page heads and footer */
+.balloons { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.balloon { position: absolute; top: 0; width: var(--w); height: 100%; animation: ny-rise var(--d) linear calc(var(--d) * var(--at) * -1) infinite; }
+.balloon svg { display: block; width: 100%; height: auto; transform-origin: 50% 25%; animation: ny-sway 5s ease-in-out infinite alternate; }
+.balloons.is-paused .balloon, .balloons.is-paused svg { animation-play-state: paused; }
+@keyframes ny-rise { from { transform: translateY(100%); } to { transform: translateY(calc(var(--w) * -2.4)); } }
+@keyframes ny-sway { from { transform: translateX(-10px) rotate(-5deg); } to { transform: translateX(10px) rotate(5deg); } }
+@media (max-width: 767.98px) {
+    .balloon { width: calc(var(--w) * .6); }
+    .balloon:nth-child(n+5) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .balloon { animation: none; transform: translateY(calc((1 - var(--at)) * 80%)); }
+    .balloon svg { animation: none; }
+}

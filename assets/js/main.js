@@ -151,6 +151,35 @@
     }
     document.querySelectorAll("canvas.party:not(.party--global)").forEach(Party);
 
+    /* ---------- Balloons: rise behind the text in the hero, page heads and footer (paused off-screen) ----------
+       x = % from the left, w = width in px, d = seconds to rise, at = starting point (0 bottom, 1 top), c = colour */
+    var BALLOONS = [
+        { x: 3, w: 78, d: 26, at: .62, c: "#e1001a" },
+        { x: 88, w: 84, d: 29, at: .5, c: "#f5c04a" },
+        { x: 11, w: 58, d: 32, at: .3, c: "#f5c04a" },
+        { x: 80, w: 54, d: 34, at: .78, c: "#0076be" },
+        { x: 18, w: 48, d: 37, at: .86, c: "#7cc0ea" },
+        { x: 94, w: 60, d: 31, at: .16, c: "#e1001a" }
+    ];
+    document.querySelectorAll(".hero, .page-head, .site-footer").forEach(function (sec) {
+        var box = document.createElement("div");
+        box.className = "balloons";
+        box.setAttribute("aria-hidden", "true");
+        box.innerHTML = BALLOONS.map(function (b, i) {
+            return '<div class="balloon" style="left:' + b.x + '%;--w:' + b.w + 'px;--d:' + b.d + 's;--at:' + b.at + '">' +
+                '<svg viewBox="0 0 100 230" style="animation-delay:-' + i * 1.3 + 's">' +
+                '<path d="M50 126c-10 22 11 34 1 56s5 30-2 46" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>' +
+                '<path d="M50 114l-9 14q9 4 18 0z" fill="' + b.c + '"/>' +
+                '<path d="M50 2C22 2 4 24 4 52c0 32 26 58 46 65 20-7 46-33 46-65C96 24 78 2 50 2z" fill="' + b.c + '"/>' +
+                '<path d="M78 14c10 24 2 66-36 99l8 4c20-7 46-33 46-65 0-16-6-30-18-38z" fill="#001f36" opacity=".16"/>' +
+                '<ellipse cx="30" cy="34" rx="8" ry="15" transform="rotate(28 30 34)" fill="#fff" opacity=".6"/></svg></div>';
+        }).join("");
+        sec.insertBefore(box, sec.querySelector(".container"));
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (en) { box.classList.toggle("is-paused", !en[en.length - 1].isIntersecting); }).observe(sec);
+        }
+    });
+
     /* Confetti cannon: runs only while pieces are in the air */
     var popConfetti = function () {};
     (function (canvas) {
