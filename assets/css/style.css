@@ -611,9 +611,10 @@ h1, h2, h3, h4, .offer h3, .dish h2 { font-weight: 600; letter-spacing: .005em; 
 /* Franchise */
 .img-cols { transform: rotate(10deg); }
 .hero--inner { align-items: center; padding: 130px 0 90px; }
-.hero--inner .hero__panel { display: grid; place-items: center; width: min(470px, 84vw); max-width: none; aspect-ratio: 1; margin: 0 auto; padding: 40px; border: 12px solid var(--gold); border-radius: 50%; background: var(--red); text-align: center; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hero--inner .hero__panel { display: grid; place-items: center; width: min(470px, 84vw); max-width: none; aspect-ratio: 1; margin: 0 auto; padding: 40px; border: 12px solid var(--gold); border-radius: 50%; background: #032d49; text-align: center; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .hero--inner .hero__panel::before { content: none; }
 .hero--inner h1 { font-size: 88px; line-height: 1; }
+.hero__panel-logo { height: .6em; width: auto; vertical-align: -.08em; }
 .seal--panel { position: absolute; right: -44px; top: -24px; width: 160px; rotate: 10deg; }
 .join__media .frame:first-child { border-radius: 999px 999px 30px 30px; border: 8px solid var(--red); }
 .join__media .frame:nth-child(2) { border-radius: 50%; border: 8px solid var(--gold); }
