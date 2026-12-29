@@ -533,7 +533,7 @@ h1, h2, h3, h4, .offer h3, .dish h2 { font-weight: 600; letter-spacing: .005em; 
 .year__video video { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.2) saturate(1.15); }
 .seal--year { position: absolute; right: -84px; top: -34px; width: 170px; rotate: 10deg; }
 .hero__copy { position: relative; margin-top: 26px; }
-.ny-title { margin: 0 0 6px; font-family: var(--head); font-size: 92px; line-height: 1.05; color: #fff; }
+.ny-title { margin: 0 0 6px; font-family: var(--head); font-size: 92px; font-weight: 800; line-height: 1.05; color: #fff; }
 .ny-title span { color: var(--gold); }
 .hero h1.hero__sub { font-family: var(--sans); font-size: 24px; font-weight: 600; line-height: 1.4; }
 .hero h1.hero__sub br { display: none; }
