@@ -85,7 +85,7 @@
        .party = fireworks on dark sections · .party--global = confetti cannons (page start + button clicks) */
     function Party(canvas) {
         var ctx = canvas.getContext("2d"), w = 0, h = 0, dpr = 1, running = false, raf = 0, last = 0;
-        var COLORS = ["#f5c04a", "#ffe9ad", "#e1001a", "#0076be", "#7cc0ea"];
+        var COLORS = ["#f5c04a", "#ffe9ad", "#e40323", "#0076be", "#7cc0ea"];
         var bits = [], sparks = [], next = 400;
         function rand(a, b) { return a + Math.random() * (b - a); }
         function pick() { return COLORS[Math.floor(Math.random() * COLORS.length)]; }
@@ -154,12 +154,12 @@
     /* ---------- Balloons: rise behind the text in the hero, page heads and footer (paused off-screen) ----------
        x = % from the left, w = width in px, d = seconds to rise, at = starting point (0 bottom, 1 top), c = colour */
     var BALLOONS = [
-        { x: 3, w: 78, d: 26, at: .62, c: "#e1001a" },
+        { x: 3, w: 78, d: 26, at: .62, c: "#e40323" },
         { x: 88, w: 84, d: 29, at: .5, c: "#f5c04a" },
         { x: 11, w: 58, d: 32, at: .3, c: "#f5c04a" },
         { x: 80, w: 54, d: 34, at: .78, c: "#0076be" },
         { x: 18, w: 48, d: 37, at: .86, c: "#7cc0ea" },
-        { x: 94, w: 60, d: 31, at: .16, c: "#e1001a" }
+        { x: 94, w: 60, d: 31, at: .16, c: "#e40323" }
     ];
     document.querySelectorAll(".hero, .page-head, .site-footer").forEach(function (sec) {
         var box = document.createElement("div");
@@ -185,7 +185,7 @@
     (function (canvas) {
         if (!canvas || reduce) return;
         var ctx = canvas.getContext("2d"), bits = [], raf = 0, last = 0, w = 0, h = 0;
-        var COLORS = ["#f5c04a", "#e1001a", "#0076be", "#ffffff", "#7cc0ea"];
+        var COLORS = ["#f5c04a", "#e40323", "#0076be", "#ffffff", "#7cc0ea"];
         popConfetti = function (x, y, angle, spread, power, n) {
             if (!raf) {
                 var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -224,7 +224,7 @@
     /* ---------- Falling confetti: drifts down behind the content of the body sections (paused off-screen) ----------
        AREA = one piece per this many square px: lower it for more confetti, raise it for less */
     function Confetti(sec) {
-        var AREA = 35000, COLORS = ["#f5c04a", "#e1001a", "#0076be", "#ffffff", "#7cc0ea"];
+        var AREA = 35000, COLORS = ["#f5c04a", "#e40323", "#0076be", "#ffffff", "#7cc0ea"];
         var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
         var w = 0, ch = 0, secH = 0, off = 0, bits = [], quiet = [], raf = 0, last = 0, check = 0;
         canvas.className = "confetti-fall";
@@ -400,6 +400,8 @@
 
     /* ---------- Preloader ---------- */
     var loader = document.querySelector(".preloader");
+    var quick = false;
+    try { quick = sessionStorage.getItem("tbLoaded") === "1"; sessionStorage.setItem("tbLoaded", "1"); } catch (e) {}
     function begin() {
         doc.classList.add("tb-ready");
         setTimeout(cannons, 500);
@@ -407,33 +409,28 @@
     }
     function run() {
         prepare();
-        if (!loader) return begin();
-        var quick = false;
-        try { quick = sessionStorage.getItem("tbLoaded") === "1"; sessionStorage.setItem("tbLoaded", "1"); } catch (e) {}
-        if (!G || reduce) { loader.remove(); return begin(); }
+        if (!loader || !G || reduce || quick) { if (loader) loader.remove(); return begin(); } // already played this session: skip straight in, no replay
         // The year rolls over from 2026 to 2027, then the page opens through a growing circle
         var tiles = loader.querySelectorAll(".preloader__year > span"), reel = loader.querySelector(".preloader__flip i");
         var hole = { r: 0 }, reach = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 40;
         var tl = gsap.timeline({ onComplete: function () { loader.remove(); } });
-        if (quick) { // later pages: already 2027, just a short hop
-            gsap.set(reel, { yPercent: -50 });
-            gsap.set(tiles[3], { backgroundColor: "#e1001a", color: "#fff" });
-            tl.to(tiles, { y: -16, duration: .16, ease: "power2.out", stagger: .05, yoyo: true, repeat: 1 });
-        } else {
-            tl.from(tiles, { y: 70, opacity: 0, duration: .5, ease: "back.out(1.8)", stagger: .07 })
-                .to(reel, { yPercent: -50, duration: .65, ease: "back.inOut(1.6)" }, "+=.25")
-                .to(tiles[3], { backgroundColor: "#e1001a", color: "#fff", duration: .25 }, "-=.3")
-                .to(tiles, { y: -18, duration: .16, ease: "power2.out", stagger: .05, yoyo: true, repeat: 1 });
-        }
+        tl.from(tiles, { y: 70, opacity: 0, duration: .5, ease: "back.out(1.8)", stagger: .07 })
+            .to(reel, { yPercent: -50, duration: .65, ease: "back.inOut(1.6)" }, "+=.25")
+            .to(tiles[3], { backgroundColor: "#e40323", color: "#fff", duration: .25 }, "-=.3")
+            .to(tiles, { y: -18, duration: .16, ease: "power2.out", stagger: .05, yoyo: true, repeat: 1 });
         tl.to(loader.querySelector(".preloader__inner"), { scale: 1.25, opacity: 0, duration: .3, ease: "power2.in" }, "+=.1")
             .to(hole, { r: reach, duration: .8, ease: "power3.inOut", onUpdate: function () { loader.style.setProperty("--hole", hole.r + "px"); loader.style.setProperty("--edge", 1); } }, "-=.1")
             .add(begin, "-=.6");
     }
     var started = false;
     function go() { if (started) return; started = true; run(); }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
-    window.addEventListener("load", go);
-    setTimeout(go, 3000);
+    if (quick) {
+        go(); // repeat visit this session: drop the preloader immediately instead of waiting on fonts/load
+    } else {
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+        window.addEventListener("load", go);
+        setTimeout(go, 3000);
+    }
     window.addEventListener("load", function () { if (G) ScrollTrigger.refresh(); });
     }
 
