@@ -541,7 +541,7 @@ h1, h2, h3, h4, .offer h3, .dish h2 { font-weight: 600; letter-spacing: .005em; 
 .hero--year .pc-form__box { border: 3px solid var(--gold); }
 
 /* Tilted ribbon */
-.ny-strip { position: relative; z-index: 6; width: 104%; margin: -34px 0 -34px -2%; padding: 15px 0; overflow: hidden; background: var(--red); color: #fff; transform: rotate(-1.6deg); border-bottom: 8px solid var(--gold); box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .5); }
+.ny-strip { position: relative; z-index: 6; width: 104%; margin: -34px 0 -34px -2%; padding: 15px 0; overflow: hidden; background: var(--red); color: #fff; transform: rotate(-1.6deg); border-bottom: 8px solid var(--gold); box-shadow: 0 0px 20px 0px rgba(0, 0, 0, .5); }
 .ny-strip__track { display: flex; align-items: center; gap: 34px; width: max-content; animation: tb-marquee 40s linear infinite; }
 .ny-strip span { font-family: var(--head); font-size: 26px; line-height: 1.3; text-transform: uppercase; white-space: nowrap; }
 .ny-strip i { font-size: 18px; color: var(--gold); }
